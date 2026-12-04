@@ -17,6 +17,7 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 
 FILENAME = 'OHUR.csv'
+OUTPUT_FILE = 'ohio_unemployment.png'
 
 
 def read_unemployment_data(filename):
@@ -48,9 +49,27 @@ def read_unemployment_data(filename):
     return dates, rates
 
 
+def plot_unemployment(dates, rates, output_file):
+    """Draw a time-series line plot of the data and save it as an image."""
+    fig, ax = plt.subplots(figsize=(12, 6))
+    ax.plot(dates, rates, color='tab:blue', linewidth=1.5)
+
+    title = (f"Ohio Unemployment (by Month): "
+             f"{dates[0].year} - {dates[-1].year}")
+    ax.set_title(title, fontsize=16)
+    ax.set_xlabel('Date', fontsize=12)
+    ax.set_ylabel('Unemp Rate', fontsize=12)
+    ax.grid(True, alpha=0.3)
+    fig.autofmt_xdate()
+
+    fig.savefig(output_file, bbox_inches='tight')
+    plt.close(fig)
+
+
 def main():
-    """Read the unemployment data."""
+    """Read the unemployment data, then plot it and save the image."""
     dates, rates = read_unemployment_data(FILENAME)
+    plot_unemployment(dates, rates, OUTPUT_FILE)
 
 
 if __name__ == '__main__':
